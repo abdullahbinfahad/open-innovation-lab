@@ -1,6 +1,6 @@
 # Research Circle Agent
 
-Status: In progress
+Status: In progress (implementation complete, ready for owner validation)
 Tier: Flagship
 Category: AI & Agents
 Difficulty (1 to 5): 4. Basis for rating: it combines a budgeted agent
@@ -14,7 +14,9 @@ Small research groups lose weeks on first-pass literature discovery:
 finding candidate papers, screening them, and writing down why each one
 matters, before the actual discussion can start.
 
-Evidence: not yet evidenced. Validation interviews with 10 potential
+Evidence: a maintainer pilot run against the real Crossref and arXiv
+APIs is recorded in [`../RESEARCH_PILOT_REPORT.md`](../RESEARCH_PILOT_REPORT.md)
+(OpenAlex was rate limited). Validation interviews with 10 potential
 users are pending. No research circle has used this agent.
 
 ## Users
@@ -172,8 +174,11 @@ How results are recorded: a validation record with date, git SHA, mode,
 model name, prompt version hash, results by metric, case outcomes,
 failures and root causes, known limitations, and reproduction steps.
 
-Current state: not validated. There is no recorded live eval run. Mock
-mode end-to-end behaviour is covered by automated tests; that is not
+Current state: implementation complete, ready for owner validation, not
+validated. Mock evals pass 32/32 and a real scholarly-API pilot is
+recorded, but there is no recorded live-model eval run: hosted LLM
+credentials are not available in the maintainer environment. Mock mode
+end-to-end behaviour is covered by automated tests; that is not
 validation.
 
 ## Dependencies and prerequisites
@@ -203,7 +208,8 @@ the owner's environment.
    mock mode. (Covered by tests; see README "What works today".)
 2. Live mode runs behind a flag with the owner as reviewer. Acceptance:
    recorded live runs on 5 research questions across at least 3 fields.
-   Not done yet.
+   Not done yet: blocked on hosted LLM credentials. The scholarly-tool
+   half is evidenced by the recorded real-API pilot.
 3. Validation decision. Acceptance: a recorded live eval against the
    thresholds above, with failures listed, and an explicit owner
    decision. The status stays In progress until then. Not done yet.
