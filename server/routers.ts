@@ -1,4 +1,5 @@
 import { COOKIE_NAME } from "@shared/const";
+import { agentRouter, evalRouter } from "./routers/agent";
 import { assistantRouter } from "./routers/assistant";
 import { projectsRouter } from "./routers/projects";
 import { getSessionCookieOptions } from "./_core/cookies";
@@ -20,6 +21,8 @@ export const appRouter = router({
   }),
   projects: projectsRouter,
   assistant: assistantRouter,
+  agent: agentRouter,
+  eval: evalRouter,
 });
 
 export type AppRouter = typeof appRouter;
