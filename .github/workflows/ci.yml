@@ -35,6 +35,18 @@ jobs:
         run: pnpm format:check
       - name: Check types
         run: pnpm check
+      # CI runs in mock mode and needs no secrets. This step fails the
+      # build if a tracked file matches a common secret pattern. It
+      # excludes pnpm-lock.yaml and docs/, plus this workflow file
+      # itself because it contains the patterns.
+      - name: Scan tracked files for secret patterns
+        run: |
+          files=$(git ls-files | grep -v -E '^(pnpm-lock\.yaml|docs/|\.github/workflows/ci\.yml)$' || true)
+          if [ -n "$files" ] && printf '%s\n' "$files" | xargs grep -IlnE 'AKIA[0-9A-Z]{16}|-----BEGIN.*PRIVATE KEY|sk-[A-Za-z0-9]{20,}'; then
+            echo "Secret pattern found in a tracked file. Remove the secret, rotate it, and use environment variables instead."
+            exit 1
+          fi
+          echo "No secret patterns found in tracked files."
       - name: Run tests
         run: pnpm test
       - name: Build production bundle
