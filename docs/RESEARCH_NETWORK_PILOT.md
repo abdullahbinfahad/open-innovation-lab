@@ -10,10 +10,14 @@ social platform. This lab builds agents that assist the network's
 workflows, always with a human gate for trust decisions (publication,
 verification, moderation outcomes, credentials).
 
-Honest state: there is no real research circle pilot, no partner
-organization, and no member group using this software. The flagship
-Research Circle Agent is In progress and not validated, live mode is off
-by default, and no live eval has been recorded. Everything below that
+Honest state: there is no external research circle pilot, no partner
+organization, and no member group using this software. A maintainer
+pilot run against the real Crossref and arXiv APIs is recorded in
+[`RESEARCH_PILOT_REPORT.md`](RESEARCH_PILOT_REPORT.md) (OpenAlex was
+rate limited); that is tool evidence, not a pilot with people. The
+flagship Research Circle Agent is In progress, implementation complete,
+ready for owner validation, and not validated. Live mode is off by
+default and no live-model eval has been recorded. Everything below that
 sounds like a network is planned, not real.
 
 ## Mapping: proposal pillars to agent work
@@ -71,6 +75,8 @@ Covered by automated tests, in mock mode unless stated otherwise:
   social platform itself is a non-goal here.
 - A reviewer team. The owner is the first and only reviewer for the
   publish flow.
+- An external pilot with real participants. The recorded pilot was run
+  by the maintainer agent against public APIs, with no participants.
 - MySQL-backed persistence proven in CI. CI uses the in-memory store.
 
 ## Pilot plan (8 weeks, if the owner has real participants)

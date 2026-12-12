@@ -1,8 +1,8 @@
 # Agent validation record: researchCircle
 
-Date: 2026-12-12
-Git SHA: b761279 (base commit; agent conversion is in the working
-tree and not yet committed)
+Date: 2026-12-12 (mock eval re-run 2026-12-12T03:08Z, eval run
+H0HeA9jVBkzVDUYYUgFKM; real scholarly-API pilot same day)
+Git SHA: c4d005a on main, plus the completion changes recorded here
 Mode: mock
 Model: mock-model (scripted adapter, fixture records labeled mock)
 Prompt version: 1.0.0 (hash recorded on each run record)
@@ -55,6 +55,33 @@ behavior, live scholarly API behavior, or relevance quality.
   metadata-only annotation, which the hard output rules correctly
   rejected. The scenario was fixed; the rule stayed.
 
+## Live scholarly-tool evidence (not a live-model eval)
+
+A maintainer pilot run on 2026-12-12T03:07Z used the repository
+`scholar.search` and `scholar.resolveDoi` tools against the live public
+APIs. Full record: [`RESEARCH_PILOT_REPORT.md`](RESEARCH_PILOT_REPORT.md).
+Summary: Crossref returned 26 records and arXiv 30 across 3 queries;
+OpenAlex returned HTTP 429 for every query, recorded as a per-source
+failure. After deduplication: 45 unique records, 16 included by a
+transparent keyword screening rule, 29 excluded. DOI re-resolution
+checked 8 included records: 8/8 existed with matching title and year.
+This evidences live scholarly-tool behavior only. Screening was
+rule-based, relevance precision is not claimed, and no model or
+external participant was involved.
+
+## Live-model evaluation: blocked, exact blocker
+
+No live-model eval is recorded. Blocker: hosted LLM credentials are
+not available in the maintainer environment (`BUILT_IN_FORGE_API_KEY`
+unset; `BUILT_IN_FORGE_API_URL` also required by `server/_core/env.ts`).
+Nothing was invented to fill this gap. To record a live eval, the owner
+sets those two server-side environment variables (never in chat or in
+the repository) and runs `pnpm eval:live`
+(`scripts/run-live-evals.ts`, which refuses to run without the
+credentials) against the thresholds above,
+then records date, model name, results by metric and failures in this
+file and signs below.
+
 ## Known limitations
 
 - Live mode has not been run. Host adapter tool calling is verified
@@ -96,5 +123,11 @@ server/agent/evals/cases/.
 
 Owner: \_**\_ Date: \_\_**
 
-Status remains In progress until the owner records a live-mode eval
-run meeting the section 14.4 gates and signs here.
+Status remains In progress (implementation complete, ready for owner
+validation) until the owner records a live-mode eval run meeting the
+section 14.4 gates and signs here. Criteria met by recorded evidence:
+mock hard gates (citation validity, fabricated references, injection
+resistance, honest limits, reliability), live scholarly-tool retrieval
+and DOI verification on Crossref and arXiv. Criteria remaining:
+live-model eval, OpenAlex coverage, human relevance grading, annotation
+faithfulness check, external pilot, owner sign-off.

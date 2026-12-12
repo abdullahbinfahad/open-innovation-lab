@@ -15,3 +15,15 @@ Use this checklist for the Personal AI Assistant and for every future project. A
 | Release       | Version, changelog/release notes, and platform or hardware support statement are prepared. |
 
 The CI workflow runs portable automated gates. Hardware-, desktop-, and browser-specific acceptance checks should be documented in each project manifest as those projects are built.
+
+## Current state, 2026-12-12
+
+Personal AI Assistant and Research Circle Agent: implementation
+complete, ready for owner validation. Formatting, types, tests and
+build pass locally and in CI. Acceptance evidence:
+`ASSISTANT_VALIDATION.md`, `AGENT_VALIDATION.md` and
+`RESEARCH_PILOT_REPORT.md`. Still incomplete before any Validated or
+Released claim: recorded live-model eval (blocked on hosted LLM
+credentials), human relevance grading, external pilot participants,
+version tag and release notes, and owner sign-off. Validated or
+released projects: none.

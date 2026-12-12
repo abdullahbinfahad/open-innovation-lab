@@ -53,3 +53,27 @@ The client audit found one optional `startLogin` utility retained by the framewo
 ## Automated coverage
 
 The assistant router tests cover conversation creation, completed model responses, malformed task-plan errors, task persistence, and guest identity resolution for sessions, task creation, and task-status updates. The roadmap and persistence synchronization contracts are tested separately.
+
+## Completion audit, 2026-12-12
+
+Implementation is complete and ready for owner validation. Verified in
+this audit, with the model mocked so no network is used:
+
+- Fixed: manual task creation no longer passes the guest identity into
+  the task insert; only task fields are persisted.
+- Fixed: a model outage during task breakdown now returns a visible
+  `BAD_GATEWAY` error instead of an unhandled failure.
+- Added router tests: missing identity returns `UNAUTHORIZED`; unknown
+  session messages and sends return `NOT_FOUND` without calling the
+  model; task breakdown before any user message returns `BAD_REQUEST`;
+  model outage during breakdown returns `BAD_GATEWAY`; empty messages
+  and malformed guest identities are rejected by input validation.
+- The client already surfaces error toasts for send, breakdown, task
+  creation and status updates, and labels the guest workspace as
+  device-scoped.
+
+What remains, honestly: no new live deployment check was run in this
+audit (the live workspace audit above is from 2026-08-27), hosted OAuth
+still depends on the third-party service noted above, and no user
+validation beyond the recorded audit has happened. Validated status is
+the owner's sign-off decision.

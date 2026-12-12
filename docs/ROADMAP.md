@@ -27,9 +27,12 @@ One project gets full depth first.
 
 Manifest: [`projects/research-circle-agent.md`](projects/research-circle-agent.md).
 The flagship runs on the shared agent runtime described in
-[`AGENT_ARCHITECTURE.md`](AGENT_ARCHITECTURE.md). It is not validated:
-there is no recorded live eval run yet, and no real research circle pilot
-exists.
+[`AGENT_ARCHITECTURE.md`](AGENT_ARCHITECTURE.md). Implementation is
+complete and ready for owner validation. It is not validated: a real
+scholarly-API pilot run is recorded in
+[`RESEARCH_PILOT_REPORT.md`](RESEARCH_PILOT_REPORT.md), but there is no
+recorded live-model eval run yet (blocked on hosted LLM credentials)
+and no external research circle pilot exists.
 
 ## Next tier
 
@@ -50,9 +53,9 @@ Manager were entries in that roadmap (`shared/roadmap.ts`). See
 
 ## Also in progress
 
-| Project               | Status      | Note                                                                                                                                                                                                                             |
-| --------------------- | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Personal AI Assistant | In progress | Persistent sessions, saved tasks, server-side LLM conversations, task breakdown, and contextual follow-up prompts. This predates the agent runtime work and continues alongside it. It is not part of the Flagship or Next tier. |
+| Project               | Status      | Note                                                                                                                                                                                                                                                                                                                                                                                               |
+| --------------------- | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Personal AI Assistant | In progress | Implementation complete, ready for owner validation. Persistent sessions, saved tasks, server-side LLM conversations, task breakdown, and contextual follow-up prompts, covered by router tests with a mocked model. This predates the agent runtime work and continues alongside it. It is not part of the Flagship or Next tier. Evidence: [`ASSISTANT_VALIDATION.md`](ASSISTANT_VALIDATION.md). |
 
 ## Backlog tier
 
