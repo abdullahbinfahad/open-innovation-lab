@@ -89,6 +89,9 @@ export default function Home() {
           <a href="#principles" className="transition hover:text-[#173029]">
             Principles
           </a>
+          <Link href="/agents" className="transition hover:text-[#173029]">
+            Agent Console
+          </Link>
           <a
             href="https://github.com/abdullahbinfahad/open-innovation-lab"
             target="_blank"
