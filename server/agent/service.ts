@@ -85,7 +85,11 @@ export class AgentService {
     if (this.deps.adapterOverride) {
       return {
         llm: this.deps.adapterOverride,
-        fetchFn: this.deps.fetchOverride ?? fetch,
+        // Mock mode must stay offline even with a scripted adapter
+        // (tests, evals): fixture fetch, never the real network.
+        fetchFn:
+          this.deps.fetchOverride ??
+          (mode === "mock" ? createFixtureFetch(MOCK_FIXTURE_RECORDS) : fetch),
       };
     }
     if (mode === "mock") {
