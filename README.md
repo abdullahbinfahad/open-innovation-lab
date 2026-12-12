@@ -15,6 +15,10 @@ currently marked Validated or Released.
 The public source repository is available at
 [github.com/abdullahbinfahad/open-innovation-lab](https://github.com/abdullahbinfahad/open-innovation-lab).
 
+Try the interactive showcase, including a mock Research Circle run you can
+approve or reject yourself, at
+[Open Innovation Lab on Muse](https://muse.ai/s/open-innovation-lab-xbxo7nxp7s6xbxiv/k2ON8ldH2KrmJTNnm1ThX2zapBlfAcJv7RQcvO2CLbg).
+
 ## Principles
 
 | Principle                | What it means in this repository                                                                                                           |
