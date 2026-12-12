@@ -1,46 +1,76 @@
-# Hard-to-Easy Roadmap
+# Roadmap
 
-This roadmap is a public delivery contract rather than a completion claim. **Planned** projects have published design intent and validation criteria; **In progress** projects are being implemented; **Validated** projects have completed their required quality gates; **Released** projects have published versioned release evidence. The ordering deliberately begins with the most technically demanding proposals.
+This roadmap is a public delivery contract rather than a completion claim.
+It is organized in tiers so that depth on one flagship agent comes before
+breadth across many ideas.
 
-| Order | Project                              | Scope                                                                  | Prerequisites                                            | Validation criteria                                       | Status      |
-| ----: | ------------------------------------ | ---------------------------------------------------------------------- | -------------------------------------------------------- | --------------------------------------------------------- | ----------- |
-|     1 | Personal AI Assistant                | Persistent conversations, task intake, task breakdown, and follow-ups. | Auth, database, server-side LLM.                         | Sessions, tasks, response states, tests, build.           | In progress |
-|     2 | AI Coding Agent                      | Repository-aware planning, edits, test runs, and review.               | Isolated runner, tool permissions, fixtures.             | Safe edit/test/rollback scenarios pass.                   | Planned     |
-|     3 | Computer-Use AI Agent                | Consent-first browser and desktop task execution.                      | Secure runner, approvals, audit log.                     | Permission and recovery benchmarks pass.                  | Planned     |
-|     4 | Vision + Voice AI Assistant          | Camera, microphone, transcription, and vision prompts.                 | Consent UX, device adapters, test matrix.                | Audio/video permission and fallback checks pass.          | Planned     |
-|     5 | AI Browser Automation Agent          | Approved browser automation with structured logs.                      | Sandbox, policy engine, secure credential handling.      | Approved actions work; unapproved actions are blocked.    | Planned     |
-|     6 | Local Offline AI Assistant           | Privacy-first local model and retrieval workspace.                     | Desktop shell, local runtime, storage controls.          | Offline install, inference, retrieval, deletion pass.     | Planned     |
-|     7 | AI-Powered Automation Platform       | Agent workflows with approvals, retries, and audit history.            | Workflow engine, connectors, observability.              | Trigger, approval, retry, audit cases pass.               | Planned     |
-|     8 | Vision-Based Robot Navigation        | Simulation-first visual navigation for mobile robots.                  | ROS 2, simulator, calibration, safety limits.            | Route, obstacle, and stop scenarios pass.                 | Planned     |
-|     9 | Visual Object Tracking Robot         | Object detection, tracking, and constrained robot control.             | Camera calibration, control loop, simulator.             | Acquisition, occlusion recovery, stop tests pass.         | Planned     |
-|    10 | TinyML Edge AI Device                | Reproducible compressed-model inference on embedded hardware.          | Board, dataset, compression, power profile.              | Accuracy, memory, latency, flashing are repeatable.       | Planned     |
-|    11 | ESP32 AI Voice Controller            | Voice command prototype with secure device routing.                    | ESP32, audio hardware, protocol, safety controls.        | Provision, command, reset, and failure tests pass.        | Planned     |
-|    12 | Predictive Maintenance System        | Explainable maintenance risk and condition monitoring.                 | Representative data, labels, alert policy.               | Data quality, metrics, thresholds, review pass.           | Planned     |
-|    13 | PLC + IoT Digital Twin               | Read-only PLC telemetry visualization and simulation.                  | PLC sandbox, protocol adapter, signal schema.            | Fidelity, fault isolation, and access tests pass.         | Planned     |
-|    14 | Cross-Border Logistics Platform      | Shipment, document, and event tracking foundations.                    | Domain model, compliance review, carrier adapters.       | Lifecycle, access, data validation, reconciliation pass.  | Planned     |
-|    15 | Multi-Agent Task Manager             | Human-reviewed collaboration between specialist agents.                | Task graph, agent contracts, observability.              | Delegation, handoff, dependency, recovery pass.           | Planned     |
-|    16 | AI Research Agent                    | Source-grounded research and citations.                                | Source adapters, citation policy, evaluation.            | Attribution, conflict, and citation-quality tests pass.   | Planned     |
-|    17 | Personal Memory AI                   | User-controlled semantic memory and deletion.                          | Consent flow, storage, access controls.                  | Ingestion, retrieval, export, deletion pass.              | Planned     |
-|    18 | Smart Security Camera                | Event-driven monitoring with privacy controls.                         | Camera pipeline, event store, retention controls.        | Detection, access, deletion, offline checks pass.         | Planned     |
-|    19 | AI Traffic Monitoring System         | Aggregate vehicle flow and classification analytics.                   | Permitted data, calibration, anonymization.              | Count accuracy, privacy filter, ingestion checks pass.    | Planned     |
-|    20 | AI Gesture-Controlled Computer       | Configurable desktop gesture controls.                                 | Camera permission, input adapter, emergency disable.     | Calibration, recognition, prevention, disable pass.       | Planned     |
-|    21 | Industrial IoT Dashboard             | Telemetry, alerts, historical trends, and access roles.                | Telemetry contract, gateway, retention policy.           | Updates, alerts, history, unavailable-device states pass. | Planned     |
-|    22 | AI E-commerce Decision Engine        | Transparent catalog, demand, and inventory insights.                   | Authorized data, baseline, privacy review.               | Import, comparison, explanation, reproducibility pass.    | Planned     |
-|    23 | Real-Time Collaborative Web App      | Presence, concurrent editing, and conflict handling.                   | Realtime transport, authorization, performance baseline. | Concurrent edit, reconnect, access, load tests pass.      | Planned     |
-|    24 | AI PDF/Document Agent                | Document extraction, questioning, and citations.                       | Validation pipeline, storage, citation schema.           | Upload, extraction, citation, deletion checks pass.       | Planned     |
-|    25 | Human Pose Analysis System           | Pose visualization and movement analytics.                             | Permitted data, pose model, privacy controls.            | Benchmark, confidence, low-light, consent checks pass.    | Planned     |
-|    26 | ESP32 Smart Home Hub                 | Sensor and actuator hub with opt-in control.                           | Hardware list, provisioning, local network policy.       | Pairing, commands, state, reset tests pass.               | Planned     |
-|    27 | IoT Environmental Monitoring System  | Sensor-to-dashboard readings and alerts.                               | Sensors, calibration, ingestion, notification policy.    | Calibration, telemetry, alert, sensor-loss checks pass.   | Planned     |
-|    28 | Real-Time Object Detection System    | Camera-based detection with performance telemetry.                     | Model adapter, device matrix, sample data policy.        | Benchmark, latency, permissions, fallback pass.           | Planned     |
-|    29 | Face Recognition + Attendance System | Consent-led biometric attendance prototype.                            | Governance approval, liveness, data security plan.       | Consent, liveness, deletion, audit checks pass.           | Planned     |
-|    30 | Personal Developer Dashboard         | Personal project and developer visibility workspace.                   | Data adapters, preferences, visualization policy.        | Refresh, empty-state, persistence, accessibility pass.    | Planned     |
+Status meanings:
+
+- **Planned**: idea with a manifest or a roadmap entry. Implementation has
+  not started, or has not reached a testable state.
+- **In progress**: implementation has started and implemented parts are
+  covered by tests.
+- **Validated**: recorded evals meet thresholds written down before the
+  run, and the owner signs off.
+- **Released**: validated, security checklist complete, privacy notice
+  published, and available to others with versioned release evidence.
+
+Nothing in this repository is currently Validated or Released.
+
+## Flagship tier
+
+One project gets full depth first.
+
+| Project               | Status      | Scope                                                                                                                                                           |
+| --------------------- | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Research Circle Agent | In progress | Given a research question, produce a source-grounded starter package for a research circle: annotated bibliography, research-gap map, and suggested next steps. |
+
+Manifest: [`projects/research-circle-agent.md`](projects/research-circle-agent.md).
+The flagship runs on the shared agent runtime described in
+[`AGENT_ARCHITECTURE.md`](AGENT_ARCHITECTURE.md). It is not validated:
+there is no recorded live eval run yet, and no real research circle pilot
+exists.
+
+## Next tier
+
+Three projects are next, after the flagship passes its validation gates.
+They are chosen because they can reuse the agent runtime. All three are
+Planned. None is built.
+
+| Project                  | Status  | Scope                                                                                                                                                                |
+| ------------------------ | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Thread Summarizer        | Planned | Summarize a discussion thread: claims, evidence links, open questions, unresolved disagreements. A channel moderator approves before a summary is shown as official. |
+| AI PDF/Document Agent    | Planned | Document assistant for extraction, question answering, and traceable document citations.                                                                             |
+| Multi-Agent Task Manager | Planned | Task workspace that coordinates specialized agents with human review.                                                                                                |
+
+Note: Thread Summarizer is a new Next-tier entry. It was not one of the
+earlier 30 roadmap projects. AI PDF/Document Agent and Multi-Agent Task
+Manager were entries in that roadmap (`shared/roadmap.ts`). See
+[`decisions/0004-roadmap-tiers.md`](decisions/0004-roadmap-tiers.md).
+
+## Also in progress
+
+| Project               | Status      | Note                                                                                                                                                                                                                             |
+| --------------------- | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Personal AI Assistant | In progress | Persistent sessions, saved tasks, server-side LLM conversations, task breakdown, and contextual follow-up prompts. This predates the agent runtime work and continues alongside it. It is not part of the Flagship or Next tier. |
+
+## Backlog tier
+
+All remaining entries from the earlier 30-project roadmap are in
+[`BACKLOG.md`](BACKLOG.md): title, category, and a one-line problem, with
+no status badges. Backlog entries are ideas, not commitments. Nothing from
+the backlog starts before the flagship validation decision, unless the
+owner records a change of plan in a decision record.
 
 ## Status transition policy
 
-| From        | To          | Required evidence                                                                                               |
-| ----------- | ----------- | --------------------------------------------------------------------------------------------------------------- |
-| Planned     | In progress | A completed project manifest and tracked implementation work.                                                   |
-| In progress | Validated   | Successful formatting, type checking, tests, production build, and every project-specific acceptance criterion. |
-| Validated   | Released    | Version tag, changelog/release notes, and published release artifacts or deployment instructions.               |
+| From        | To          | Required evidence                                                                                                                                                                                                          |
+| ----------- | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Planned     | In progress | A completed project manifest and tracked implementation work.                                                                                                                                                              |
+| In progress | Validated   | Successful formatting, type checking, tests, production build, every project-specific acceptance criterion, and for agents a recorded eval run meeting thresholds written down before the run. Owner sign-off is required. |
+| Validated   | Released    | Version tag, changelog or release notes, published release artifacts or deployment instructions, completed security checklist, and a published privacy notice.                                                             |
 
-> A project cannot skip a status or receive a validation label because it looks complete. Evidence must be available in version history, automated checks, or attached validation documentation.
+A project cannot skip a status or receive a validation label because it
+looks complete. Evidence must be available in version history, automated
+checks, or attached validation documentation. Only the owner changes a
+status to Validated or Released.
