@@ -30,14 +30,24 @@ approve or reject yourself, at
 
 ## Current status
 
-| Project                   | Tier     | Status      |
-| ------------------------- | -------- | ----------- |
-| Research Circle Agent     | Flagship | In progress |
-| Personal AI Assistant     | (none)   | In progress |
-| Thread Summarizer         | Next     | Planned     |
-| AI PDF/Document Agent     | Next     | Planned     |
-| Multi-Agent Task Manager  | Next     | Planned     |
-| Remaining roadmap entries | Backlog  | See backlog |
+| Project               | Tier     | Status      |
+| --------------------- | -------- | ----------- |
+| Research Circle Agent | Flagship | In progress |
+| Personal AI Assistant | (none)   | In progress |
+
+Implementation for both in-progress projects is complete and covered by
+automated tests; both are ready for owner validation. Neither is
+Validated or Released: that decision is the owner's, and the evidence
+packet is [`docs/AGENT_VALIDATION.md`](docs/AGENT_VALIDATION.md),
+[`docs/RESEARCH_PILOT_REPORT.md`](docs/RESEARCH_PILOT_REPORT.md) and
+[`docs/ASSISTANT_VALIDATION.md`](docs/ASSISTANT_VALIDATION.md). A real
+scholarly-API pilot run is recorded in the pilot report; a live-model
+evaluation is still blocked on hosted LLM credentials, and no external
+research circle pilot exists yet.
+| Thread Summarizer | Next | Planned |
+| AI PDF/Document Agent | Next | Planned |
+| Multi-Agent Task Manager | Next | Planned |
+| Remaining roadmap entries | Backlog | See backlog |
 
 The tiered roadmap is in [`docs/ROADMAP.md`](docs/ROADMAP.md). The remaining
 entries from the earlier 30-project roadmap are listed, without status
