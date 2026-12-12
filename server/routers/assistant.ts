@@ -228,16 +228,24 @@ export const assistantRouter = router({
         .slice(-16)
         .map(message => `${message.role.toUpperCase()}: ${message.content}`)
         .join("\n\n");
-      const response = await invokeLLM({
-        messages: [
-          {
-            role: "system",
-            content:
-              'Convert the conversation into a maximum of five concrete user tasks. Return only valid JSON with this shape: {"tasks":[{"title":"string","description":"string","priority":"low|medium|high"}]}. Do not invent commitments or external completion.',
-          },
-          { role: "user", content: conversation },
-        ],
-      });
+      let response: Awaited<ReturnType<typeof invokeLLM>>;
+      try {
+        response = await invokeLLM({
+          messages: [
+            {
+              role: "system",
+              content:
+                'Convert the conversation into a maximum of five concrete user tasks. Return only valid JSON with this shape: {"tasks":[{"title":"string","description":"string","priority":"low|medium|high"}]}. Do not invent commitments or external completion.',
+            },
+            { role: "user", content: conversation },
+          ],
+        });
+      } catch {
+        throw new TRPCError({
+          code: "BAD_GATEWAY",
+          message: "The model service is unavailable. Please try again.",
+        });
+      }
       let parsed: z.infer<typeof taskPlanSchema>;
       try {
         parsed = taskPlanSchema.parse(
@@ -285,7 +293,14 @@ export const assistantRouter = router({
           message: "Session not found",
         });
       }
-      await createUserTask({ id: nanoid(), userId, ...input });
+      await createUserTask({
+        id: nanoid(),
+        userId,
+        sessionId: input.sessionId,
+        title: input.title,
+        description: input.description,
+        priority: input.priority,
+      });
       return { success: true } as const;
     }),
 

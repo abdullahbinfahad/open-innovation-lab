@@ -232,5 +232,70 @@ describe("assistant workflow", () => {
       84,
       "completed"
     );
+    // The guest identity must never reach the task insert.
+    expect(db.createUserTask.mock.calls[0][0]).not.toHaveProperty("guestId");
+  });
+
+  it("requires an account or guest identity", async () => {
+    await expect(guestCaller().sessions({})).rejects.toMatchObject({
+      code: "UNAUTHORIZED",
+    });
+    await expect(
+      guestCaller().sendMessage({ content: "Hello" })
+    ).rejects.toMatchObject({ code: "UNAUTHORIZED" });
+  });
+
+  it("returns NOT_FOUND for messages of an unknown session", async () => {
+    db.listAssistantMessagesForUser.mockResolvedValue(undefined);
+    await expect(
+      caller().messages({ sessionId: "unknown" })
+    ).rejects.toMatchObject({ code: "NOT_FOUND" });
+  });
+
+  it("returns NOT_FOUND when sending to a session outside the workspace", async () => {
+    db.getAssistantSessionForUser.mockResolvedValue(undefined);
+    await expect(
+      caller().sendMessage({ sessionId: "unknown", content: "Hello" })
+    ).rejects.toMatchObject({ code: "NOT_FOUND" });
+    expect(db.createAssistantMessage).not.toHaveBeenCalled();
+    expect(llm.invokeLLM).not.toHaveBeenCalled();
+  });
+
+  it("refuses task breakdown before any user message exists", async () => {
+    db.listAssistantMessagesForUser.mockResolvedValue([
+      {
+        id: "assistant-message",
+        role: "assistant",
+        content: "How can I help?",
+        status: "completed",
+      },
+    ]);
+    await expect(
+      caller().breakDownSession({ sessionId: "session-1" })
+    ).rejects.toMatchObject({ code: "BAD_REQUEST" });
+    expect(llm.invokeLLM).not.toHaveBeenCalled();
+  });
+
+  it("maps a model outage during task breakdown to BAD_GATEWAY", async () => {
+    db.listAssistantMessagesForUser.mockResolvedValue([
+      {
+        id: "user-message",
+        role: "user",
+        content: "Help me plan",
+        status: "completed",
+      },
+    ]);
+    llm.invokeLLM.mockRejectedValue(new Error("connection reset"));
+    await expect(
+      caller().breakDownSession({ sessionId: "session-1" })
+    ).rejects.toMatchObject({ code: "BAD_GATEWAY" });
+    expect(db.createUserTask).not.toHaveBeenCalled();
+  });
+
+  it("rejects empty messages and malformed guest identities", async () => {
+    await expect(caller().sendMessage({ content: "   " })).rejects.toThrow();
+    await expect(
+      guestCaller().sessions({ guestId: "not valid!" })
+    ).rejects.toThrow();
   });
 });
