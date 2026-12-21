@@ -74,7 +74,7 @@ coverage only. It does not claim live validation.
   starting new runs).
 - Research Circle Agent end to end in mock mode, using fixture records that
   are labeled as mock data.
-- Eval harness with 32 cases, including 10 prompt injection cases.
+- Eval harness with 36 cases, including 14 prompt injection cases.
 - tRPC agent API plus a Server-Sent Events stream of run events.
 - Agent Console user interface at `/agents`, including a mock mode banner.
 
