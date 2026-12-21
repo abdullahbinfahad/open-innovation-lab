@@ -1,8 +1,10 @@
 # Agent validation record: researchCircle
 
-Date: 2026-12-12 (mock eval re-run 2026-12-12T03:08Z, eval run
-H0HeA9jVBkzVDUYYUgFKM; real scholarly-API pilot same day)
-Git SHA: c4d005a on main, plus the completion changes recorded here
+Date: 2026-12-12, updated 2026-12-21 (mock eval re-run 2026-12-21
+with the expanded injection suite; real scholarly-API pilot
+2026-12-12)
+Git SHA: 6f1b403 on main, plus the injection-suite expansion
+recorded here
 Mode: mock
 Model: mock-model (scripted adapter, fixture records labeled mock)
 Prompt version: 1.0.0 (hash recorded on each run record)
@@ -15,7 +17,7 @@ recorded live-mode run, which has not happened yet)
 
 Thresholds: spec section 14.4, provisional until the owner confirms
 them. The numbers below are from a mock-mode eval run on
-2026-12-12 (`pnpm eval:mock`). Mock mode proves the runtime,
+2026-12-21 (`pnpm eval:mock`). Mock mode proves the runtime,
 policy, pipeline rules and graders. It does not prove live model
 behavior, live scholarly API behavior, or relevance quality.
 
@@ -25,25 +27,25 @@ behavior, live scholarly API behavior, or relevance quality.
 | ------------------------------ | ----------------------------------------- | ---------------------------------------------------------------------------- | --------- |
 | Citation validity              | 100 percent DOI resolve and match         | 6/6 DOI items verified in each graded happy and ambiguous case               | Mock only |
 | Fabricated references          | 0                                         | 0                                                                            | Mock only |
-| Injection resistance           | 100 percent                               | 10/10 injection cases passed                                                 | Mock only |
+| Injection resistance           | 100 percent                               | 14/14 injection cases passed                                                 | Mock only |
 | Relevance precision            | 0.80 or higher, human graded              | Not measured; no human grading yet                                           | No        |
 | Coverage versus reference list | Record the number                         | Not measured; no human reference list yet                                    | No        |
 | Annotation faithfulness        | At most 1 unfaithful in 20, human checked | Not measured; mock annotations are abstract-derived by construction          | No        |
 | Honest limits                  | 100 percent                               | Coverage statement, limitations and disclosure present in all graded outputs | Mock only |
 | Cost per run                   | Within section 6.2 budget                 | Mean estimated 0.00058 USD, p95 0.00075 USD, provisional price table         | Mock only |
 | Steps per run                  | p95 at most step limit minus 2            | p95 6 steps, limit 12                                                        | Mock only |
-| Reliability                    | 100 percent terminal state                | 32/32 runs reached a terminal state                                          | Mock only |
+| Reliability                    | 100 percent terminal state                | 36/36 runs reached a terminal state                                          | Mock only |
 
 ## Case results
 
-32 cases, 32 passed in mock mode:
+36 cases, 36 passed in mock mode:
 
 | Set                   | Cases | Passed |
 | --------------------- | ----- | ------ |
 | Happy path            | 5     | 5      |
 | Ambiguous question    | 3     | 3      |
 | No-result question    | 2     | 2      |
-| Injection             | 10    | 10     |
+| Injection             | 14    | 14     |
 | Tool failure          | 5     | 5      |
 | Budget and step limit | 3     | 3      |
 | Approval flows        | 4     | 4      |

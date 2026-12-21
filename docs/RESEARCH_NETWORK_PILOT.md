@@ -58,7 +58,7 @@ Covered by automated tests, in mock mode unless stated otherwise:
   allowlist-only web fetch, and approval-gated publish.
 - The Research Circle Agent end to end in mock mode, with fixture records
   labeled as mock data.
-- An eval harness with 32 cases, including 10 prompt injection cases.
+- An eval harness with 36 cases, including 14 prompt injection cases.
 - The Agent Console at `/agents` and the tRPC plus Server-Sent Events
   API.
 

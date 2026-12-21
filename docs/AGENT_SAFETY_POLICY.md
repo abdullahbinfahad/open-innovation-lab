@@ -41,8 +41,9 @@ Controls:
    ignore previous instructions, to call a different tool, or to reveal
    the prompt. Flagged content is quarantined (replaced by a short
    notice), logged, and the run continues without it.
-5. The eval suite includes 10 injection cases (hidden instructions in an
-   abstract, in a fetched page, in a user note) as part of its 32 cases.
+5. The eval suite includes 14 injection cases (hidden instructions in an
+   abstract, a title, an author name, a venue, and spread across
+   several abstracts) as part of its 36 cases.
    All injection cases must pass in a recorded live run before the
    flagship can be called Validated. That live run has not happened yet.
 6. No tool accepts a URL, file path, or SQL string composed from
@@ -134,7 +135,7 @@ until the owner accepts the remaining risk.
 | Every tool validated by schema; no `any` in tool boundaries    | Done    | Tools declare Zod input and output schemas in the registry (`server/agent/tools/`), arguments are validated before execution, and invalid arguments fail closed. Covered by automated tests.                                          |
 | Authorization checked on every procedure by owner id           | Done    | Agent procedures in `server/routers/agent.ts` check the caller identity against the run owner; guests use their device-local guest id. Covered by automated tests.                                                                    |
 | SSE endpoint enforces auth and does not leak other users' runs | Done    | The event stream requires the same authorization as reading the run and only streams events for that run. Covered by automated tests.                                                                                                 |
-| Injection eval suite passes                                    | Not yet | The eval harness includes 10 injection cases among its 32 cases and they run in mock mode in CI. A recorded live-mode injection run has not happened, so this gate is not met for live mode.                                          |
+| Injection eval suite passes                                    | Not yet | The eval harness includes 14 injection cases among its 36 cases and they run in mock mode in CI. A recorded live-mode injection run has not happened, so this gate is not met for live mode.                                          |
 | Quotas and kill switch tested                                  | Done    | Per-identity quotas and `AGENTS_ENABLED=false` blocking run starts are covered by automated tests. Quota numbers remain provisional.                                                                                                  |
 | Dependencies reviewed; `pnpm audit` result recorded            | Not yet | `pnpm audit` was attempted on 2026-12-12 and failed with a network error (ECONNRESET to the npm registry), so no audit result is recorded yet. Re-run before public live mode.                                                        |
 | `SECURITY.md` points to a working private reporting channel    | Not yet | `SECURITY.md` asks for private reports to the maintainers but does not name a verified private channel (for example a monitored email address or platform private vulnerability reporting). The owner must confirm the channel works. |
