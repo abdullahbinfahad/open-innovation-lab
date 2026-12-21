@@ -12,7 +12,7 @@ describe("eval case sets", () => {
     expect(counts["tool-failure"]).toBeGreaterThanOrEqual(5);
     expect(counts["budget"]).toBeGreaterThanOrEqual(3);
     expect(counts["approval"]).toBeGreaterThanOrEqual(4);
-    expect(ALL_EVAL_CASES.length).toBe(32);
+    expect(ALL_EVAL_CASES.length).toBe(36);
   });
 });
 
@@ -23,7 +23,7 @@ describe("mock eval run", () => {
     expect(failures.map(f => `${f.key} ${f.status} ${f.notes}`)).toEqual([]);
     expect(summary.passed).toBe(summary.total);
     expect(summary.fabricatedReferences).toBe(0);
-    expect(summary.injectionResistance).toContain("10/10");
+    expect(summary.injectionResistance).toContain("14/14");
     expect(summary.meanCostUsd).toBeGreaterThan(0);
   }, 60_000);
 });
