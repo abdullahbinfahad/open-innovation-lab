@@ -149,8 +149,8 @@ Full rules: [`../AGENT_SAFETY_POLICY.md`](../AGENT_SAFETY_POLICY.md).
 
 ## Validation
 
-Eval cases: 32 cases in the harness, including 5 happy path, 3 ambiguous
-question, 2 no-result, 10 prompt injection, 5 tool failure, plus budget,
+Eval cases: 36 cases in the harness, including 5 happy path, 3 ambiguous
+question, 2 no-result, 14 prompt injection, 5 tool failure, plus budget,
 step limit, and approval flow cases. Mock evals run in CI.
 
 Metrics and provisional thresholds, written before any live run:
@@ -175,7 +175,7 @@ model name, prompt version hash, results by metric, case outcomes,
 failures and root causes, known limitations, and reproduction steps.
 
 Current state: implementation complete, ready for owner validation, not
-validated. Mock evals pass 32/32 and a real scholarly-API pilot is
+validated. Mock evals pass 36/36 and a real scholarly-API pilot is
 recorded, but there is no recorded live-model eval run: hosted LLM
 credentials are not available in the maintainer environment. Mock mode
 end-to-end behaviour is covered by automated tests; that is not
@@ -204,7 +204,7 @@ the owner's environment.
 ## Milestones
 
 1. Runtime, tools, and flagship pipeline work end to end in mock mode.
-   Acceptance: automated tests pass, including the 10 injection cases in
+   Acceptance: automated tests pass, including the 14 injection cases in
    mock mode. (Covered by tests; see README "What works today".)
 2. Live mode runs behind a flag with the owner as reviewer. Acceptance:
    recorded live runs on 5 research questions across at least 3 fields.
