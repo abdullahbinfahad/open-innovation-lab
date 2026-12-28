@@ -88,7 +88,12 @@ treated as anonymous for abuse purposes and keep low limits.
 ## 5. Data protection
 
 - Email addresses, phone numbers, and token-like strings are redacted
-  from tool results before they are stored or shown.
+  from tool results before they are stored or shown. Known credential
+  formats (GitHub, AWS, Slack, Google, and hyphenated API keys), URL
+  credentials, private key blocks, and secret assignments are covered,
+  and values stored under sensitive key names such as `password` or
+  `apiKey` are redacted whatever they look like. Token counts stay
+  visible.
 - Personal data about third parties is not sent to the model unless the
   task requires it and the user supplied it.
 - Stored run data has a default retention of 90 days, configurable by the
