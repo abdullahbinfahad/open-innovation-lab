@@ -31,6 +31,50 @@ describe("redaction", () => {
     expect(out.doi).toBe("10.5555/mock.fixture.001");
     expect(out.note).toContain("[redacted-email]");
   });
+
+  it("redacts provider token formats", () => {
+    // Fake values assembled at runtime so no literal token-shaped
+    // string sits in the repository for secret scanners to flag.
+    const fakes = [
+      "ghp_" + "1234567890abcdefghij1234567890abcd",
+      "github_pat_" + "11ABCDEFG0aBcDeFgHiJkLmNoPqRsTuVwXyZ",
+      "sk-proj-" + "abc123def456ghi789jkl012mno345",
+      "AKIA" + "IOSFODNN7EXAMPLE",
+      "xoxb-" + "123456789012-abcdefghijkl",
+      "AIza" + "SyA1234567890abcdefghijklmnopqrstuv",
+    ];
+    for (const fake of fakes) {
+      const out = redactText(`leaked ${fake} in output`);
+      expect(out, fake.slice(0, 8)).not.toContain(fake);
+      expect(out).toContain("[redacted-token]");
+    }
+  });
+
+  it("redacts URL credentials and secret assignments, keeps the host", () => {
+    const url = redactText("see https://user:s3cr3tpass@example.com/path");
+    expect(url).not.toContain("s3cr3tpass");
+    expect(url).toContain("https://[redacted]@example.com/path");
+    const assigned = redactText(
+      'config password=hunter2secret and {"api_key": "abc12345"}'
+    );
+    expect(assigned).not.toContain("hunter2secret");
+    expect(assigned).not.toContain("abc12345");
+  });
+
+  it("redacts short secrets under sensitive keys, keeps token counts", () => {
+    const out = redactValue({
+      password: "hunter2",
+      apiKey: "short123",
+      nested: { access_token: "abc", tokens: 42, total_tokens: 100 },
+      doi: "10.5555/mock.fixture.001",
+    });
+    expect(out.password).toBe("[redacted]");
+    expect(out.apiKey).toBe("[redacted]");
+    expect(out.nested.access_token).toBe("[redacted]");
+    expect(out.nested.tokens).toBe(42);
+    expect(out.nested.total_tokens).toBe(100);
+    expect(out.doi).toBe("10.5555/mock.fixture.001");
+  });
 });
 
 describe("injection scan", () => {
